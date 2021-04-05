@@ -79,19 +79,19 @@ You must first create an empty database and install the PostGIS extension into t
 Log into your PostgreSQL server.
 
 ```sh
-psql -h localhost -U postgres -W
+psql -h {host} -U {user} -W
 ```
 
 Create an empty database for the map.
 
 ```sh
-CREATE DATABASE map;
+CREATE DATABASE {database};
 ```
 
 Connect to the database.
 
 ```sh
-\connect map;
+\connect {database};
 ```
 
 Install the PostGIS extension into the database.
@@ -107,5 +107,5 @@ java -jar openlr-map-importer-{version}.jar \
     --input.junctions=/path/to/junctions.csv \
     --input.links=/path/to/links.csv \
     --importer.type=postgres \
-    --importer.postgres.url="jdbc:postgresql://localhost:5432/map?user=postgres&password=postgres"
+    --importer.postgres.url="jdbc:postgresql://{host}/{database}?user={user}&password={password}"
 ```
